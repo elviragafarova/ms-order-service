@@ -1,0 +1,43 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-orders-table
+      author: ms-order-service
+      changes:
+        - createTable:
+            tableName: orders
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_orders
+                    nullable: false
+
+              - column:
+                  name: order_status
+                  type: VARCHAR(50)
+
+              - column:
+                  name: courier_id
+                  type: BIGINT
+
+              - column:
+                  name: pickup_address
+                  type: VARCHAR(255)
+
+              - column:
+                  name: delivery_address
+                  type: VARCHAR(255)
+
+              - column:
+                  name: price
+                  type: DOUBLE PRECISION
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
